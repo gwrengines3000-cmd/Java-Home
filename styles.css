@@ -37,3 +37,9 @@ html {
     margin-top: 10px;
 }
 
+#welcome 
+{
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
