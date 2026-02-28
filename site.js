@@ -47,3 +47,16 @@ if (isMorning) {
 } else if (isEvening) {
     welcomeMessage.textContent = 'Good evening!'
 }
+
+
+const key = 'It\'s a secret to everybody.'
+const span = document.querySelector('span')
+const input = document.querySelector('#input')
+const button = document.querySelector('#secret')
+
+button.addEventListener('click', () => {
+    localStorage.setItem(key, input.value)
+})
+
+const storedValue = localStorage.getItem(key) || 'Hello'
+span.textContent = storedValue 
