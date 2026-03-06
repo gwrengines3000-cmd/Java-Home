@@ -60,3 +60,39 @@ button.addEventListener('click', () => {
 
 const storedValue = localStorage.getItem(key) || 'Hello'
 span.textContent = storedValue 
+
+const todos = [
+    { "text": "Buy milk", "completed": false },
+    { "text": "Walk the dog", "completed": false },
+    { "text": "Do homework", "completed": false }
+]
+const todoList = document.querySelector('.todo-list')
+const newTodoInput = document.querySelector('#new-todo')
+const addTodoButton = document.querySelector('button[type="button"]')
+const renderTodos = () => {
+    todoList.innerHTML = ''
+    todos.forEach((todo, index) => {
+        const li = document.createElement('li')
+        li.textContent = todo.text
+        if (todo.completed) {
+            li.style.textDecoration = 'line-through'
+        } else {
+            li.style.textDecoration = 'none'
+        }
+        li.addEventListener('click', () => {
+            todos[index].completed = !todos[index].completed
+            renderTodos()
+        })
+        todoList.appendChild(li)
+    })
+}
+addTodoButton.addEventListener('click', () => {
+    const newTodoText = newTodoInput.value.trim()
+    if (newTodoText) {
+        todos.push({ text: newTodoText, completed: false })
+        newTodoInput.value = ''
+        renderTodos()
+    }
+    localStorage.setItem('todos', JSON.stringify(todos))
+})
+renderTodos()
