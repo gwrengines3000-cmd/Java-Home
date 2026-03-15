@@ -96,3 +96,19 @@ addTodoButton.addEventListener('click', () => {
     localStorage.setItem('todos', JSON.stringify(todos))
 })
 renderTodos()
+
+const url = 'https://pokeapi.co/api/v2/pokemon/' + Math.floor(Math.random() * 150)
+fetch(url)
+    .then(response => response.json())
+    .then(data => {
+        const pokemonName = data.name
+        const pokemonImage = data.sprites.front_default
+        const pokemonElement = document.querySelector('#pokemon')
+        pokemonElement.textContent = pokemonName
+        const img = document.createElement('img')
+        img.src = pokemonImage
+        pokemonElement.appendChild(img)
+    })
+    .catch(error => {
+        console.error('Error fetching Pokémon:', error)
+    })
